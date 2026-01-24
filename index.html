@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subflex | Premier Creative Powerhouse</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Plugins -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: { dark: '#030303', blue: '#2563eb', purple: '#7c3aed' } },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], display: ['Syne', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #030303; color: #fff; cursor: none; overflow-x: hidden; }
+        
+        /* Custom Cursor */
+        #cursor { width: 8px; height: 8px; background: #fff; border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+        #cursor-follower { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.1s ease; }
+
+        /* Noise & Grain */
+        .noise { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+        /* Typography */
+        .text-outline { -webkit-text-stroke: 1px rgba(255,255,255,0.3); color: transparent; }
+        .text-gradient { background: linear-gradient(to right, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Portfolio Reveal Style */
+        .portfolio-card { position: relative; border-radius: 2.5rem; overflow: hidden; height: 500px; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.05); }
+        .portfolio-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(5) grayscale(100%); transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+        .card-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); backdrop-filter: blur(0px); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        
+        .portfolio-card:hover img { filter: brightness(0.7) grayscale(0%); transform: scale(1.1); }
+        .portfolio-card:hover .card-overlay { opacity: 1; backdrop-filter: blur(15px); }
+        
+        .reveal-up { transform: translateY(40px); opacity: 0; transition: all 0.6s ease; }
+        .portfolio-card:hover .reveal-up { transform: translateY(0); opacity: 1; }
+
+        /* Marquee */
+        .marquee { overflow: hidden; white-space: nowrap; display: flex; border-y: 1px solid rgba(255,255,255,0.1); padding: 20px 0; }
+        .marquee-content { display: flex; animation: scroll 30s linear infinite; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        .filter-btn.active { background: #fff; color: #000; font-weight: 800; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <div class="noise"></div>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 top-0 px-8 py-6 flex justify-between items-center bg-black/50 backdrop-blur-lg border-b border-white/5">
+        <a href="#" class="text-2xl font-black font-display tracking-tighter uppercase">SUBFLEX<span class="text-brand-blue">.</span></a>
+        <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[3px]">
+            <a href="#about" class="hover:text-brand-blue transition">The Agency</a>
+            <a href="#services" class="hover:text-brand-blue transition">Expertise</a>
+            <a href="#portfolio" class="hover:text-brand-blue transition">Portfolio</a>
+            <a href="#process" class="hover:text-brand-blue transition">Process</a>
+        </div>
+        <a href="#contact" class="px-6 py-2 bg-white text-black rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-brand-blue hover:text-white transition-all">Start Project</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-blue/10 rounded-full blur-[120px] -z-10"></div>
+        <span class="text-brand-blue font-bold tracking-[6px] text-[10px] uppercase mb-6 block animate-pulse">Global Narrative Architects</span>
+        <h1 class="text-7xl md:text-[140px] font-black font-display leading-[0.8] uppercase tracking-tighter mb-8">
+            Translating <br> <span class="text-outline italic">Excellence</span>
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl font-light mb-10">
+            Bridging cultures through cinematic subtitling, professional translation, and high-impact visual storytelling.
+        </p>
+        <div class="flex gap-4">
+            <a href="#portfolio" class="px-8 py-4 border border-white/20 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all">View Our Work</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 border-y border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10">
+            <div class="text-center">
+                <h2 class="text-5xl font-display font-black mb-2">2+</h2>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">Years of Impact</p>
+            </div>
+            <div class="text-center">
+                <h2 class="text-5xl font-display font-black mb-2">500+</h2>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">Projects Done</p>
+            </div>
+            <div class="text-center">
+                <h2 class="text-5xl font-display font-black mb-2">100%</h2>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">Client Success</p>
+            </div>
+            <div class="text-center">
+                <h2 class="text-5xl font-display font-black mb-2">24/7</h2>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">Expert Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="relative">
+                <div class="absolute -inset-4 bg-brand-blue/20 blur-3xl rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000" class="relative rounded-[3rem] grayscale hover:grayscale-0 transition-all duration-700" alt="About">
+            </div>
+            <div>
+                <span class="text-brand-blue font-bold tracking-widest text-xs uppercase mb-4 block">Who we are</span>
+                <h2 class="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter mb-8 leading-none">We speak the <br> <span class="text-gradient">Language</span> of Design</h2>
+                <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                    Subflex is a dynamic agency specialized in digital creation. Founded by experts passionate about innovation, we have quickly become the go-to choice for businesses looking to enhance their global presence.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-brand-blue transition-all"><i class="fas fa-check"></i></div>
+                        <span class="font-bold uppercase tracking-widest text-xs">Cultural Nuance Precision</span>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-brand-blue transition-all"><i class="fas fa-check"></i></div>
+                        <span class="font-bold uppercase tracking-widest text-xs">Cinematic Visual Quality</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-32 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <h2 class="text-6xl md:text-8xl font-black font-display uppercase tracking-tighter">Our <br> Expertise</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-12 border border-white/5 rounded-[3rem] hover:bg-brand-blue transition-all duration-500 group">
+                    <i class="fas fa-closed-captioning text-4xl mb-8 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold uppercase mb-4">Subtitle & QC</h3>
+                    <p class="text-gray-500 group-hover:text-white/80 transition text-sm leading-relaxed">Broadcast-ready subtitling with rigorous quality control to ensure perfection in every frame.</p>
+                </div>
+                <div class="p-12 border border-white/5 rounded-[3rem] hover:bg-brand-purple transition-all duration-500 group">
+                    <i class="fas fa-film text-4xl mb-8 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold uppercase mb-4">Video Production</h3>
+                    <p class="text-gray-500 group-hover:text-white/80 transition text-sm leading-relaxed">From complex documentaries to social media motion, we create visually engaging content.</p>
+                </div>
+                <div class="p-12 border border-white/5 rounded-[3rem] hover:bg-brand-blue transition-all duration-500 group">
+                    <i class="fas fa-language text-4xl mb-8 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold uppercase mb-4">Translation</h3>
+                    <p class="text-gray-500 group-hover:text-white/80 transition text-sm leading-relaxed">Native linguists providing precise translations while maintaining cultural nuances for a global reach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio (12 Projects) -->
+    <section id="portfolio" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <h2 class="text-6xl md:text-8xl font-black font-display uppercase tracking-tighter">Selected <br> Works</h2>
+                <div class="flex gap-2 p-1.5 bg-white/5 rounded-2xl border border-white/10">
+                    <button class="filter-btn active px-8 py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="all">All</button>
+                    <button class="filter-btn px-8 py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all" data-filter="series">Series</button>
+                    <button class="filter-btn px-8 py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all" data-filter="docs">Docs</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="portfolio-item portfolio-card group lg:col-span-2" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/2888779d751e143ec40a792594d54193-copy.webp" alt="Ertugrul">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Translation & QC</span>
+                        <h3 class="reveal-up text-4xl md:text-6xl font-display font-black uppercase text-center px-4">Resurrection Ertugrul</h3>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/kurulus_osman_8_11zon.webp" alt="Kurulus">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Localization</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">Kurulus Osman</h3>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/Vt4jbhbE-copy.webp" alt="Guardians">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">VFX & Sub</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center px-4">Guardians of Justice</h3>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/3-copy.webp" alt="Alparslan">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Series</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">Alparslan</h3>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item portfolio-card group" data-category="docs">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/The-Last-Emperor-600x900.webp" alt="Emperor">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Documentary</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">The Last Emperor</h3>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/5-copy.webp" alt="Barbarossa">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Subtitles</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">Barbarossa</h3>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/4-copy.webp" alt="Sultan">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Series</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">Sultan's Order</h3>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/7-copy.webp" alt="Mavera">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Subtitle</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">MAVERA</h3>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="portfolio-item portfolio-card group" data-category="series">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/8-copy.webp" alt="Haci Bayram">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Series</span>
+                        <h3 class="reveal-up text-3xl font-display font-black uppercase text-center">Haci Bayram Veli</h3>
+                    </div>
+                </div>
+
+                <!-- Project 10 -->
+                <div class="portfolio-item portfolio-card group" data-category="docs">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/The-Origins-and-Naming-of-the-Turkish-People-copy_2_11zon.webp" alt="Origins">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">History</span>
+                        <h3 class="reveal-up text-2xl font-display font-black uppercase text-center px-4">Origins of Turks</h3>
+                    </div>
+                </div>
+
+                <!-- Project 11 -->
+                <div class="portfolio-item portfolio-card group" data-category="docs">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/The-History-of-the-Ottoman-Slap-copy_7_11zon.webp" alt="Slap">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Historical</span>
+                        <h3 class="reveal-up text-2xl font-display font-black uppercase text-center px-4">The Ottoman Slap</h3>
+                    </div>
+                </div>
+
+                <!-- Project 12 -->
+                <div class="portfolio-item portfolio-card group" data-category="docs">
+                    <img src="https://www.subflex.agency/wp-content/uploads/2025/02/The-Early-History-of-the-Oghuz-Tribe-copy_6_11zon.webp" alt="Oghuz">
+                    <div class="card-overlay">
+                        <span class="reveal-up text-brand-blue text-xs font-bold uppercase tracking-[5px] mb-4">Documentary</span>
+                        <h3 class="reveal-up text-2xl font-display font-black uppercase text-center px-4">Oghuz Tribe History</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-32 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-6xl md:text-8xl font-black font-display uppercase tracking-tighter mb-20">How we <br> work</h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="relative p-10 border border-white/5 rounded-3xl">
+                    <span class="text-8xl font-black text-white/5 absolute top-4 right-6">01</span>
+                    <h3 class="text-xl font-bold uppercase mb-4">Strategy</h3>
+                    <p class="text-gray-500 text-sm">We analyze your content and define the perfect cultural and visual tone.</p>
+                </div>
+                <div class="relative p-10 border border-white/5 rounded-3xl">
+                    <span class="text-8xl font-black text-white/5 absolute top-4 right-6">02</span>
+                    <h3 class="text-xl font-bold uppercase mb-4">Execution</h3>
+                    <p class="text-gray-500 text-sm">Our experts work on translation, subtitling, and editing with high precision.</p>
+                </div>
+                <div class="relative p-10 border border-white/5 rounded-3xl">
+                    <span class="text-8xl font-black text-white/5 absolute top-4 right-6">03</span>
+                    <h3 class="text-xl font-bold uppercase mb-4">QC & Delivery</h3>
+                    <p class="text-gray-500 text-sm">Rigorous quality checks ensure the result is nothing short of excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-32 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-5xl md:text-[150px] font-display font-black uppercase text-white/5 mb-20 select-none">SUBFLEX</h2>
+            <p class="text-2xl md:text-5xl font-light mb-10">Let's build your global presence.</p>
+            <a href="mailto:contact@subflex.agency" class="text-3xl md:text-7xl font-display font-bold text-brand-blue underline underline-offset-[12px] decoration-1 hover:text-white transition-all">hello@subflex.agency</a>
+            
+            <div class="mt-40 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                <p>© 2024 SUBFLEX AGENCY • CRAFTED FOR IMPACT</p>
+                <div class="flex gap-10">
+                    <a href="#" class="hover:text-white transition">Instagram</a>
+                    <a href="#" class="hover:text-white transition">LinkedIn</a>
+                    <a href="#" class="hover:text-white transition">Behance</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0 });
+            gsap.to(follower, { x: e.clientX - 16, y: e.clientY - 16, duration: 0.15 });
+        });
+
+        // GSAP Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                items.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        gsap.to(item, { scale: 1, opacity: 1, duration: 0.6, display: 'block', ease: "power2.out" });
+                    } else {
+                        gsap.to(item, { scale: 0.8, opacity: 0, duration: 0.4, display: 'none' });
+                    }
+                });
+            });
+        });
+
+        // Animations on Scroll
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: { trigger: section, start: 'top 80%' },
+                y: 50, opacity: 0, duration: 1, ease: 'power3.out'
+            });
+        });
+    </script>
+</body>
+</html>
