@@ -134,6 +134,108 @@
             opacity: 0;
             visibility: hidden;
         }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: #2563eb;
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-8px);
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: #2563eb;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            color: #2563eb;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #b0b0b0;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        /* CTA Button Styles */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .cta-button-outline {
+            background: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .cta-button-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            margin: 4rem 0;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -160,6 +262,8 @@
                 <a href="#about" class="hover:text-brand-blue transition hover-trigger">The Agency</a>
                 <a href="#services" class="hover:text-brand-blue transition hover-trigger">Expertise</a>
                 <a href="#portfolio" class="hover:text-brand-blue transition hover-trigger">Portfolio</a>
+                <a href="#testimonials" class="hover:text-brand-blue transition hover-trigger">Reviews</a>
+                <a href="#faq" class="hover:text-brand-blue transition hover-trigger">FAQ</a>
                 <a href="#process" class="hover:text-brand-blue transition hover-trigger">Process</a>
             </div>
             <a href="#contact" class="hidden md:block px-6 py-2 bg-white text-black rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-brand-blue hover:text-white transition-all hover-trigger">Start Project</a>
@@ -177,8 +281,9 @@
             <p class="text-gray-400 text-base md:text-lg max-w-xl font-light mb-10 px-4">
                 Bridging cultures through cinematic subtitling, professional translation, and high-impact visual storytelling.
             </p>
-            <div class="flex gap-4">
+            <div class="flex gap-4 flex-wrap justify-center">
                 <a href="#portfolio" class="px-8 py-3 border border-white/20 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all hover-trigger">View Work</a>
+                <a href="#contact" class="cta-button hover-trigger">Get Started</a>
             </div>
         </section>
 
@@ -214,7 +319,7 @@
 
         <!-- About Section (Refined) -->
         <section id="about" class="py-24 px-6">
-            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
                 <div class="relative group hover-trigger">
                     <div class="absolute -inset-4 bg-brand-blue/10 blur-3xl rounded-full"></div>
                     <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000" class="relative rounded-[2rem] grayscale hover:grayscale-0 transition-all duration-700 w-full object-cover h-[400px]" alt="About">
@@ -225,7 +330,7 @@
                     <p class="text-gray-400 text-base mb-8 leading-relaxed">
                         Subflex is a dynamic agency specialized in digital creation. Founded by experts passionate about innovation, we have quickly become the go-to choice for businesses looking to enhance their global presence.
                     </p>
-                    <div class="space-y-4">
+                    <div class="space-y-4 mb-8">
                         <div class="flex items-center gap-4 group">
                             <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-brand-blue transition-all hover-trigger"><i class="fas fa-check text-xs"></i></div>
                             <span class="font-bold uppercase tracking-widest text-xs">Cultural Nuance Precision</span>
@@ -235,6 +340,7 @@
                             <span class="font-bold uppercase tracking-widest text-xs">Cinematic Visual Quality</span>
                         </div>
                     </div>
+                    <a href="#contact" class="cta-button hover-trigger">Learn More</a>
                 </div>
             </div>
         </section>
@@ -277,7 +383,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- Portfolio (Merged: 12 Specific Projects, Grid Layout, Filtering) -->
         <section id="portfolio" class="py-24 px-6">
@@ -384,7 +489,7 @@
 
                     <!-- Project 11: Haci Bayram Veli -->
                     <div class="portfolio-item portfolio-card group" data-category="series">
-                        <img src="https://www.subflex.agency/wp-content/uploads/2025/02/8-copy.webp" alt="Haci Bayram">
+                        <img src="https://www.subflex.agency/wp-content/uploads/2025/02/6-copy.webp" alt="Haci">
                         <div class="card-overlay">
                             <span class="reveal-up text-brand-blue text-[10px] font-bold uppercase tracking-[5px] mb-3">Series</span>
                             <h3 class="reveal-up text-xl font-display font-black uppercase text-center">Haci Bayram Veli</h3>
@@ -399,6 +504,265 @@
                             <h3 class="reveal-up text-lg font-display font-black uppercase text-center px-4">Oghuz Tribe History</h3>
                         </div>
                     </div>
+                </div>
+
+                <div class="text-center mt-16">
+                    <a href="#contact" class="cta-button hover-trigger">View All Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NEW SECTION: TESTIMONIALS ===== -->
+        <section id="testimonials" class="py-32 px-6 bg-white/[0.02]">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-20">
+                    <span class="text-brand-blue font-bold tracking-widest text-[10px] uppercase mb-3 block">What Clients Say</span>
+                    <h2 class="text-6xl md:text-8xl font-black font-display uppercase tracking-tighter">Client <br> Reviews</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card hover-trigger">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "Subflex transformed our content into something truly global. Their attention to cultural nuance is unmatched. Highly recommended!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue/20 flex items-center justify-center">
+                                <i class="fas fa-user text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Ahmed Hassan</p>
+                                <p class="text-xs text-gray-500">Production Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card hover-trigger">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "Working with Subflex was seamless. Their team delivered premium quality subtitles on time, every time. True professionals!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue/20 flex items-center justify-center">
+                                <i class="fas fa-user text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Maria Rodriguez</p>
+                                <p class="text-xs text-gray-500">Content Manager</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card hover-trigger">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "The cinematic quality of their work is exceptional. Subflex doesn't just translate—they elevate. Absolutely worth the investment!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue/20 flex items-center justify-center">
+                                <i class="fas fa-user text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">James Mitchell</p>
+                                <p class="text-xs text-gray-500">Studio Executive</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card hover-trigger">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "Subflex's expertise in localization helped us reach new markets effortlessly. Their strategic approach is brilliant!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue/20 flex items-center justify-center">
+                                <i class="fas fa-user text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Yuki Tanaka</p>
+                                <p class="text-xs text-gray-500">Marketing Lead</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card hover-trigger">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "From subtitling to voice-over, Subflex handles everything with precision. They're our go-to creative partner now!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue/20 flex items-center justify-center">
+                                <i class="fas fa-user text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Sofia Bergström</p>
+                                <p class="text-xs text-gray-500">Streaming Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 6 -->
+                    <div class="testimonial-card hover-trigger">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "Exceptional quality, exceptional service. Subflex exceeded our expectations on every project. Highly recommended!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue/20 flex items-center justify-center">
+                                <i class="fas fa-user text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">David Chen</p>
+                                <p class="text-xs text-gray-500">Film Producer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NEW SECTION: FAQ ===== -->
+        <section id="faq" class="py-32 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-20 text-center">
+                    <span class="text-brand-blue font-bold tracking-widest text-[10px] uppercase mb-3 block">Questions & Answers</span>
+                    <h2 class="text-6xl md:text-8xl font-black font-display uppercase tracking-tighter">Frequently <br> Asked</h2>
+                </div>
+
+                <div class="space-y-0">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>What services does Subflex offer?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Subflex specializes in cinematic subtitling, professional translation, video editing, motion graphics, VFX, web development, and voice-over services. We bridge cultures through high-impact visual storytelling tailored to your global audience.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>How long does a typical project take?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Project timelines vary based on scope and complexity. A typical subtitling project takes 5-10 business days, while larger productions may require 2-4 weeks. We always provide detailed timelines during the strategy phase.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>Do you offer rush delivery options?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! We understand tight deadlines. Our team can accommodate rush projects with expedited delivery. Contact us to discuss your timeline, and we'll provide a customized quote for accelerated service.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>What languages do you support?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            We support 50+ languages including English, Spanish, French, German, Chinese, Japanese, Arabic, and many more. Our native speakers ensure cultural accuracy and linguistic precision in every language.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 5 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>What's your quality assurance process?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Our QC process is rigorous and multi-layered. Every project goes through linguistic review, cultural adaptation checks, technical verification, and final broadcast-standard compliance review. We guarantee 100% accuracy.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 6 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>Can you handle large-scale productions?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Absolutely! We've successfully handled 500+ projects ranging from indie productions to major streaming series. Our scalable team and infrastructure allow us to manage projects of any size without compromising quality.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 7 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>How do I get started with Subflex?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Getting started is simple! Reach out to us at hello@subflex.agency or use our contact form. We'll schedule a strategy call to understand your needs, discuss your project scope, and provide a customized proposal.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 8 -->
+                    <div class="faq-item">
+                        <div class="faq-question hover-trigger" onclick="toggleFaq(this)">
+                            <span>Do you offer ongoing support after delivery?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! We provide 24/7 expert support for all our clients. Whether you need revisions, updates, or technical assistance, our team is always available to ensure your satisfaction and project success.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16">
+                    <p class="text-gray-400 mb-6">Still have questions?</p>
+                    <a href="#contact" class="cta-button hover-trigger">Get In Touch</a>
                 </div>
             </div>
         </section>
@@ -427,6 +791,20 @@
             </div>
         </section>
 
+        <!-- ===== ENHANCED CTA SECTION ===== -->
+        <section class="py-24 px-6 border-t border-white/5">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-5xl md:text-7xl font-display font-black uppercase mb-8 leading-tight">Ready to <span class="text-gradient">Transform</span> Your Content?</h2>
+                <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                    Join 500+ satisfied clients who've elevated their global presence with Subflex. Let's create something extraordinary together.
+                </p>
+                <div class="flex gap-4 flex-wrap justify-center">
+                    <a href="#contact" class="cta-button hover-trigger">Start Your Project</a>
+                    <a href="#portfolio" class="cta-button cta-button-outline hover-trigger">View Our Work</a>
+                </div>
+            </div>
+        </section>
+
         <!-- Footer (Refined) -->
         <footer id="contact" class="py-24 px-6 border-t border-white/5 relative overflow-hidden">
             <!-- Background Watermark -->
@@ -437,7 +815,7 @@
                 <a href="mailto:contact@subflex.agency" class="text-2xl md:text-5xl font-display font-bold text-brand-blue underline underline-offset-[12px] decoration-1 hover:text-white transition-all hover-trigger">hello@subflex.agency</a>
                 
                 <div class="mt-24 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
-                    <p>© 2024 SUBFLEX AGENCY • Developed By <a href="https://sayeed62135.github.io/portfolio1/" targer="_blank"> MOHAMMAD SAYEED </a></p>
+                    <p>© 2024 SUBFLEX AGENCY • Developed By <a href="https://sayeed62135.github.io/portfolio1/" target="_blank"> MOHAMMAD SAYEED </a></p>
                     <div class="flex gap-8">
                         <a href="#" class="hover:text-white transition hover-trigger">Instagram</a>
                         <a href="#" class="hover:text-white transition hover-trigger">LinkedIn</a>
@@ -546,6 +924,22 @@
                 });
             }
         });
+
+        // FAQ Toggle Function
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current FAQ
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
     </script>
 </body>
 </html>
